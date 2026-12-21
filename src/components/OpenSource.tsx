@@ -2,12 +2,11 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { GitPullRequest, Github, ExternalLink, GitMerge } from "lucide-react";
+import { ArrowUpRight, GitMerge } from "lucide-react";
 import { useTranslations } from "next-intl";
-import SimpleIcon from "./SimpleIcon";
-import { getTechIcon, getTechColor } from "@/utils/techIcons";
-import { cn } from "@/lib/utils";
-import { useDesignSystem } from "@/design-systems/DesignSystemProvider";
+import SpotlightSurface from "./motion/SpotlightSurface";
+import ReverseParallax from "./motion/ReverseParallax";
+import { useDestinyTooltip } from "./motion/DestinyTooltip";
 
 interface OpenSourceItem {
     repository: string;
@@ -20,132 +19,109 @@ interface OpenSourceItem {
 
 const OpenSource = () => {
     const t = useTranslations("OpenSource");
+    const { showTooltip, hideTooltip } = useDestinyTooltip();
     const rawItems = (t.raw("items") as OpenSourceItem[]) || [];
-    const { designSystem, activeSystem } = useDesignSystem();
-    const { Card, SectionTitle, Chip, getButtonClasses } =
-        activeSystem.components;
-    const { typography } = activeSystem;
 
     return (
-        <section id="opensource" className="py-20 sm:py-24 px-4 max-w-5xl mx-auto w-full">
-            <SectionTitle>{t("title")}</SectionTitle>
+        <section
+            id="opensource"
+            className="w-full py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-[var(--line)] bg-white/40 backdrop-blur-sm"
+        >
+            <div className="max-w-5xl mx-auto w-full">
+                <ReverseParallax depth={0.5} rangeX={10} rangeY={7}>
+                    <h2 className="type-h2 mb-12 sm:mb-14">{t("title")}</h2>
+                </ReverseParallax>
 
-            <div className="space-y-8">
-                {rawItems.map((item, index) => {
-                    const isAccent = index % 2 === 1;
-                    const tiltDeg = index % 2 === 0 ? -0.6 : 0.6;
-
-                    return (
-                        <motion.div
+                <div className="space-y-6">
+                    {rawItems.map((item, index) => (
+                        <ReverseParallax
                             key={item.prUrl}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{
-                                delay: index * 0.1,
-                                type: "spring",
-                                stiffness: 220,
-                                damping: 20,
-                            }}
+                            depth={0.85}
+                            rangeX={10}
+                            rangeY={7}
                         >
-                            <Card
-                                variant={isAccent ? "accent" : "surface"}
-                                tiltDeg={tiltDeg}
-                                icon={<GitPullRequest size={22} className="stroke-[2.5]" />}
-                                title={
-                                    <span className="flex items-baseline gap-2 flex-wrap">
-                                        <span>{item.title}</span>
-                                        <span className="text-sm font-black opacity-80">
-                                            #{item.prNumber}
-                                        </span>
-                                    </span>
+                            <motion.div
+                                initial={{ opacity: 0.95, y: 10 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true, amount: "some" }}
+                                transition={{
+                                    duration: 0.35,
+                                    delay: index * 0.06,
+                                    ease: [0.22, 1, 0.36, 1],
+                                }}
+                                onMouseEnter={() =>
+                                    showTooltip({
+                                        title: item.repository,
+                                        meta: `PR #${item.prNumber}`,
+                                        description: item.title,
+                                    })
                                 }
-                                headerExtra={
-                                    <Chip
-                                        variant={
-                                            designSystem === "cartoon" && isAccent
-                                                ? "default"
-                                                : "status"
-                                        }
-                                        icon={<GitMerge size={13} className="stroke-[2.5]" />}
-                                        className="shrink-0"
-                                    >
-                                        {t("merged")}
-                                    </Chip>
-                                }
-                                className="p-6 sm:p-7"
+                                onMouseLeave={hideTooltip}
                             >
-                                <div className="mb-3">
-                                    <a
-                                        href={`https://github.com/${item.repository}`}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        className={typography.linkMuted}
-                                    >
-                                        <Github className="w-4 h-4 stroke-[2.5]" />
-                                        <span>{item.repository}</span>
-                                    </a>
-                                </div>
-
-                                <p
-                                    className={cn(
-                                        typography.body,
-                                        "text-sm sm:text-base mb-6"
-                                    )}
+                                <SpotlightSurface
+                                    variant="light"
+                                    className="rounded-[24px] glass-panel p-6 sm:p-8"
                                 >
-                                    {item.description}
-                                </p>
-
-                                <div
-                                    className={cn(
-                                        "pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4",
-                                        typography.dividerTop
-                                    )}
-                                >
-                                    <div className="flex flex-wrap gap-2">
-                                        {item.technologies.map((tech) => {
-                                            const icon = getTechIcon(tech);
-                                            const brandColor = getTechColor(tech);
-                                            return (
-                                                <Chip
-                                                    key={tech}
-                                                    icon={
-                                                        icon ? (
-                                                            <SimpleIcon
-                                                                icon={icon}
-                                                                size={13}
-                                                            />
-                                                        ) : undefined
-                                                    }
-                                                    dot={!icon}
-                                                    dotColor={brandColor || undefined}
+                                    <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-3">
+                                        <div className="space-y-1.5">
+                                            <div className="flex items-center gap-3 flex-wrap">
+                                                <a
+                                                    href={`https://github.com/${item.repository}`}
+                                                    target="_blank"
+                                                    rel="noreferrer"
+                                                    className="type-sm font-medium text-[var(--ink-muted)] hover:text-[var(--accent)] transition-colors duration-150"
                                                 >
-                                                    {tech}
-                                                </Chip>
-                                            );
-                                        })}
+                                                    {item.repository}
+                                                </a>
+                                                <span className="type-sm text-[var(--ink-muted)]">
+                                                    #{item.prNumber}
+                                                </span>
+                                                <span className="inline-flex items-center gap-1 type-sm font-medium text-emerald-700">
+                                                    <GitMerge
+                                                        size={14}
+                                                        className="stroke-[2.2]"
+                                                    />
+                                                    <span>{t("merged")}</span>
+                                                </span>
+                                            </div>
+
+                                            <h3 className="font-display text-lg sm:text-xl font-bold tracking-tight text-[var(--ink)]">
+                                                {item.title}
+                                            </h3>
+                                        </div>
+
+                                        <a
+                                            href={item.prUrl}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            data-cursor="link"
+                                            data-cursor-label="PR"
+                                            className="destiny-charge-btn group/link inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/80 border border-[var(--line)] type-sm font-semibold text-[var(--ink)] hover:text-[var(--accent)] hover:border-[var(--accent)]/40 transition-colors duration-150 shrink-0"
+                                        >
+                                            <span>{t("viewPr")}</span>
+                                            <ArrowUpRight
+                                                size={15}
+                                                className="stroke-[2.2] group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform duration-150"
+                                            />
+                                            <span
+                                                aria-hidden="true"
+                                                className="destiny-charge-bar bg-[var(--accent)]"
+                                            />
+                                        </a>
                                     </div>
 
-                                    <a
-                                        href={item.prUrl}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        className={getButtonClasses({
-                                            variant: isAccent ? "surface" : "primary",
-                                            size: "sm",
-                                            shadow: "sm",
-                                            className: "w-full sm:w-auto",
-                                        })}
-                                    >
-                                        <Github size={16} className="stroke-[2.5]" />
-                                        <span>{t("viewPr")}</span>
-                                        <ExternalLink size={14} className="stroke-[2.5]" />
-                                    </a>
-                                </div>
-                            </Card>
-                        </motion.div>
-                    );
-                })}
+                                    <p className="type-body text-[var(--ink-muted)] mb-4">
+                                        {item.description}
+                                    </p>
+
+                                    <p className="type-sm text-[var(--ink-muted)]">
+                                        {item.technologies.join(" · ")}
+                                    </p>
+                                </SpotlightSurface>
+                            </motion.div>
+                        </ReverseParallax>
+                    ))}
+                </div>
             </div>
         </section>
     );

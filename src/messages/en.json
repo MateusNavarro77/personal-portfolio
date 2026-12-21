@@ -12,33 +12,76 @@
     "Hero": {
         "status": "Available for internships",
         "title": "Mateus Navarro",
-        "description": "Mobile Software Developer",
+        "description": "Mobile Software Developer building clean, scalable apps in Flutter.",
         "viewProjects": "View Projects",
-        "viewExperience": "Professional Experience",
+        "viewExperience": "Explore Journey",
         "downloadCv": "Download CV",
-        "carousel": {
-            "regionLabel": "Technology stack carousel",
-            "nextHint": "Click or drag to switch",
-            "goToSlide": "Show {tech}"
+        "stage": {
+            "regionLabel": "Interactive technology stage",
+            "defaultDetail": "Hover over a technology to inspect technical focus",
+            "items": {
+                "Flutter": "Cross-platform native interfaces and clean BLoC architecture",
+                "Dart": "Sound type safety, reactive streams, and shared domain logic",
+                "Android": "Native mobile ecosystem, lifecycle, and Play Store delivery",
+                "TypeScript": "Modern web applications, CLIs, and end-to-end typed tooling",
+                "React": "Interactive web interfaces and state-driven UI architecture",
+                "Spring Boot": "Secure REST APIs with DevSecOps pipelines and observability",
+                "Docker": "Reproducible environments and automated build and deploy workflows"
+            }
         }
     },
     "About": {
         "title": "About Me",
+        "stackTitle": "Stack & Tools",
         "p1": "I’m a computer engineering student and software development intern focused on building clean, scalable mobile apps using Flutter. I enjoy turning ideas into real products and constantly improving my skills.",
         "p2": "Currently, I'm diving deeper into State Management and UI patterns to deliver high-quality user experiences."
+    },
+    "Tooltip": {
+        "skills": {
+            "Dart": "Core language for Flutter apps with sound type safety and reactive streams.",
+            "Solidity": "Smart contract engineering and security testing with OpenZeppelin.",
+            "TypeScript": "Strict typing for modern web apps, React UIs, and CLI tooling.",
+            "Java": "Robust backend services in Spring Boot with security-first pipelines.",
+            "JavaScript": "Web scripting, automation, and Node/Bun ecosystem tooling.",
+            "Flutter": "Cross-platform native interfaces and reusable UI component libraries.",
+            "Android": "Native mobile integration, permissions, and Android packaging.",
+            "React": "Interactive web interfaces and state-driven UI architecture.",
+            "Nodejs": "JavaScript runtime for APIs, backend services, and modern tooling.",
+            "Express JS": "Lightweight Node.js REST APIs and integration services.",
+            "Hardhat": "EVM contract compilation, unit testing, and network deployments.",
+            "Git": "Distributed version control and clean pull request workflows.",
+            "Github": "Code reviews, CI Actions, and Open Source contributions.",
+            "Gitlab": "Enterprise repositories and automated delivery workflows.",
+            "Jenkins": "Automated testing, building, and deployment for Flutter PoCs.",
+            "Docker": "Containerized services and reproducible production environments."
+        }
     },
     "Projects": {
         "title": "Selected Projects",
         "code": "Code",
         "live": "Live Demo",
+        "playStore": "Google Play",
+        "landingPage": "Landing Page",
+        "publishedOnPlayStore": "Published on Google Play",
+        "cursorView": "View",
         "items": [
+            {
+                "title": "Metronome",
+                "description": "High-precision, low-latency metronome app published on the Google Play Store, crafted for musicians to practice without distractions, ads, or pop-ups.",
+                "highlights": [
+                    {
+                        "label": "Architecture & Audio",
+                        "text": "Built with layered Clean Architecture (100% pure Dart domain layer for testability, decoupled MetronomeEngine in data, and MVVM UI using Provider and ListenableBuilder), powered by flutter_soloud low-latency PCM audio synthesis, sqflite local storage, and dev/prod build flavors."
+                    },
+                    {
+                        "label": "CI/CD with Fastlane",
+                        "text": "Automated Google Play Store pipeline via Fastlane and GitHub Actions: automatic versionCode resolution across tracks, multilingual changelog validation, Play Store screenshot generation via Flutter Golden Tests, release AAB build/upload, and zero-rebuild promotion across internal, beta, and staged production rollouts."
+                    }
+                ]
+            },
             {
                 "title": "Kriptum",
                 "description": "Kriptum is a wallet application (Hot Wallet) inspired by the Metamask mobile app, it allows the creation of wallets, transfer of the native network currency, and balance checking. It was built in Flutter and Dart, using the web3dart library to interact with the blockchain. The app is a simplified version of Metamask."
-            },
-            {
-                "title": "Metronome",
-                "description": "Metronome was created to offer a \"clean,\" uninterrupted experience. Just open it, set the tempo, and start practicing. No in-app purchases, no pop-ups, and no complicated features. Just what you need to master your rhythm."
             },
             {
                 "title": "Cybersec Task Manager",
@@ -47,40 +90,6 @@
             {
                 "title": "TermiWallet",
                 "description": "A non-custodial Ethereum wallet that runs entirely in the terminal as an interactive Text User Interface. It supports HD accounts, local encrypted vault storage, EVM network switching, portfolio tracking, ERC-20 tokens, and transaction dispatch."
-            }
-        ]
-    },
-    "MobileShowcase": {
-        "tag": "Interactive Experience",
-        "title": "Live Mobile Showcase",
-        "subtitle": "Interactive mobile apps and production previews built with Flutter.",
-        "interactHint": "Click inside to interact with the live app",
-        "screenshotHint": "Previewing app screenshot",
-        "reloadApp": "Reload app",
-        "openNewTab": "Open in New Tab",
-        "viewScreenshot": "View Screenshot",
-        "viewLiveDemo": "Open Live Demo",
-        "viewSource": "Source Code",
-        "activeDevice": "Device in focus",
-        "deviceCount": "{current} of {total}",
-        "items": [
-            {
-                "title": "Kriptum Web3 Wallet",
-                "category": "Fintech & Blockchain",
-                "description": "Non-custodial mobile wallet built with Flutter and Web3dart. Supports EVM networks, HD key generation, and token transfers.",
-                "features": ["Web3dart EVM integration", "HD Wallet key generation", "Live asset balance simulation"]
-            },
-            {
-                "title": "Metronome Pro",
-                "category": "Audio & Productivity",
-                "description": "Clean, distraction-free precision metronome with dynamic BPM visual pulse and low-latency audio playback.",
-                "features": ["Sub-millisecond audio sync", "Dynamic visual tempo pulse", "Zero tracking or ads"]
-            },
-            {
-                "title": "Cybersec Task Hub",
-                "category": "DevSecOps & Management",
-                "description": "Mobile dashboard for tracking DevSecOps pipelines, automated SAST/DAST metrics, and security checklists.",
-                "features": ["SonarQube & ZAP metrics", "Real-time pipeline compliance", "Secure JWT token storage"]
             }
         ]
     },
@@ -102,13 +111,18 @@
                 "prNumber": 4821,
                 "prUrl": "https://github.com/felangel/bloc/pull/4821",
                 "title": "docs: pt-br translations for testing, migration, and FAQs",
-                "description": "Contributed to the official Bloc library repository (the most popular state management ecosystem in Flutter) by translating testing guides, migration docs, and FAQs into Brazilian Portuguese, expanding accessibility and best architectural practices for Portuguese-speaking developers.",
+                "description": "Contributed to the official Bloc library repository (the most popular state management ecosystem in Flutter), translating testing guides, migration docs, and FAQs into Brazilian Portuguese, expanding accessibility and best architectural practices for Portuguese-speaking developers.",
                 "technologies": ["Flutter", "Dart", "BLoC", "Documentation"]
             }
         ]
     },
     "Skills": {
-        "title": "Skills & Tech Stack"
+        "title": "Skills & Tech Stack",
+        "categories": {
+            "Languages": "Languages",
+            "Frameworks": "Frameworks",
+            "Tools": "Tools"
+        }
     },
     "Experience": {
         "title": "Experience",
@@ -143,30 +157,6 @@
         "emailMe": "Email Me"
     },
     "Footer": {
-        "rights": "All rights reserved.",
-        "builtWith": "Built with Next.js, {designSystem} Design System and Framer Motion."
-    },
-    "Appearance": {
-        "title": "Site Appearance",
-        "subtitle": "Switch between three visual design systems while keeping the same layout and content.",
-        "active": "Active",
-        "selectLabel": "Switch to {name} design system",
-        "items": {
-            "corporate": {
-                "name": "Corporate",
-                "tag": "Minimalist · Navy",
-                "description": "High-contrast navy blocks, crisp white surfaces, and restrained editorial hierarchy."
-            },
-            "developer": {
-                "name": "Developer",
-                "tag": "Terminal · Dark IDE",
-                "description": "Dark slate interface with monospace accents, terminal prompts, and syntax-inspired badges."
-            },
-            "cartoon": {
-                "name": "Cartoon",
-                "tag": "Cartoon Blueprint",
-                "description": "Playful sticker aesthetic with thick ink outlines, flat blueprint blues, and hard oblique shadows."
-            }
-        }
+        "rights": "All rights reserved."
     }
 }

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import "../globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { DestinyTooltipProvider } from "@/components/motion/DestinyTooltip";
+import { PointerParallaxProvider } from "@/components/motion/ReverseParallax";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -11,43 +13,45 @@ import { githubAvatarFaviconUrl, mateusNavarro } from "@/constants";
 type AppLocale = (typeof routing.locales)[number];
 
 export const metadata: Metadata = {
-  title: mateusNavarro,
-  description: "Flutter developer",
-  creator: mateusNavarro,
-  icons: githubAvatarFaviconUrl,
-  authors: [
-    {
-      name: mateusNavarro,
-    }
-  ]
+    title: mateusNavarro,
+    description: "Flutter developer",
+    creator: mateusNavarro,
+    icons: githubAvatarFaviconUrl,
+    authors: [
+        {
+            name: mateusNavarro,
+        },
+    ],
 };
 
 export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
+    return routing.locales.map((locale) => ({ locale }));
 }
 
 export default async function LocaleLayout({
-  children,
-  params,
+    children,
+    params,
 }: Readonly<{
-  children: React.ReactNode;
-  params: Promise<{ locale: string }>;
+    children: React.ReactNode;
+    params: Promise<{ locale: string }>;
 }>) {
-  const { locale } = await params;
+    const { locale } = await params;
 
-  // Ensure that the incoming `locale` is valid
-  if (!routing.locales.includes(locale as AppLocale)) {
-    notFound();
-  }
+    if (!routing.locales.includes(locale as AppLocale)) {
+        notFound();
+    }
 
-  // Providing all messages to the client-side
-  const messages = await getMessages();
+    const messages = await getMessages();
 
-  return (
-    <NextIntlClientProvider locale={locale} messages={messages}>
-      <Navbar />
-      {children}
-      <Footer />
-    </NextIntlClientProvider>
-  );
+    return (
+        <NextIntlClientProvider locale={locale} messages={messages}>
+            <PointerParallaxProvider>
+                <DestinyTooltipProvider>
+                    <Navbar />
+                    {children}
+                    <Footer />
+                </DestinyTooltipProvider>
+            </PointerParallaxProvider>
+        </NextIntlClientProvider>
+    );
 }

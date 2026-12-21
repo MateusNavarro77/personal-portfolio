@@ -2,6 +2,7 @@ import type { SimpleIcon as SimpleIconType } from "simple-icons";
 import {
     siFlutter,
     siDart,
+    siAndroid,
     siSqlite,
     siWeb3dotjs,
     siSolidity,
@@ -9,6 +10,7 @@ import {
     siOpenjdk,
     siJavascript,
     siReact,
+    siNodedotjs,
     siExpress,
     siEthereum,
     siGit,
@@ -29,6 +31,7 @@ import {
 export const TECH_ICONS: Record<string, SimpleIconType> = {
     flutter: siFlutter,
     dart: siDart,
+    android: siAndroid,
     sqlite: siSqlite,
     web3dart: siWeb3dotjs,
     web3: siWeb3dotjs,
@@ -37,6 +40,9 @@ export const TECH_ICONS: Record<string, SimpleIconType> = {
     java: siOpenjdk,
     javascript: siJavascript,
     react: siReact,
+    "node.js": siNodedotjs,
+    nodejs: siNodedotjs,
+    "node js": siNodedotjs,
     "express js": siExpress,
     express: siExpress,
     hardhat: siEthereum,
