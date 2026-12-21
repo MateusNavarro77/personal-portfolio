@@ -12,17 +12,46 @@ import { githubAvatarFaviconUrl, mateusNavarro } from "@/constants";
 
 type AppLocale = (typeof routing.locales)[number];
 
-export const metadata: Metadata = {
-    title: mateusNavarro,
-    description: "Flutter developer",
-    creator: mateusNavarro,
-    icons: githubAvatarFaviconUrl,
-    authors: [
-        {
-            name: mateusNavarro,
+export async function generateMetadata({
+    params,
+}: {
+    params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+    const { locale } = await params;
+    const isPt = locale === "pt-br";
+    const title = isPt
+        ? "Mateus Navarro — Desenvolvedor de Software Mobile"
+        : "Mateus Navarro — Mobile Software Developer";
+    const description = isPt
+        ? "Portfólio de Mateus Navarro: aplicativos Flutter, Clean Architecture, projetos Open Source e CI/CD."
+        : "Portfolio of Mateus Navarro: Flutter mobile apps, Clean Architecture, Open Source contributions, and CI/CD.";
+
+    return {
+        metadataBase: new URL("https://mateusnavarro77.vercel.app"),
+        title,
+        description,
+        creator: mateusNavarro,
+        icons: githubAvatarFaviconUrl,
+        authors: [
+            {
+                name: mateusNavarro,
+            },
+        ],
+        openGraph: {
+            type: "website",
+            siteName: mateusNavarro,
+            title,
+            description,
+            locale: isPt ? "pt_BR" : "en_US",
+            url: `/${locale}`,
         },
-    ],
-};
+        twitter: {
+            card: "summary_large_image",
+            title,
+            description,
+        },
+    };
+}
 
 export function generateStaticParams() {
     return routing.locales.map((locale) => ({ locale }));
