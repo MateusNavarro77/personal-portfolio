@@ -12,33 +12,76 @@
     "Hero": {
         "status": "Disponível para estágios",
         "title": "Mateus Navarro",
-        "description": "Desenvolvedor de Software Mobile",
+        "description": "Desenvolvedor de Software Mobile construindo apps limpos e escaláveis em Flutter.",
         "viewProjects": "Ver Projetos",
-        "viewExperience": "Experiência Profissional",
+        "viewExperience": "Explorar Trajetória",
         "downloadCv": "Baixar CV",
-        "carousel": {
-            "regionLabel": "Carrossel de tecnologias",
-            "nextHint": "Clique ou arraste para trocar",
-            "goToSlide": "Mostrar {tech}"
+        "stage": {
+            "regionLabel": "Palco interativo de tecnologias",
+            "defaultDetail": "Passe o cursor sobre uma tecnologia para explorar o foco técnico",
+            "items": {
+                "Flutter": "Interfaces nativas multiplataforma e arquitetura limpa com BLoC",
+                "Dart": "Tipagem segura, programação reativa e código compartilhado",
+                "Android": "Ecossistema nativo mobile, ciclo de vida e publicação em loja",
+                "TypeScript": "Aplicações web modernas, CLIs e ferramentas tipadas de ponta a ponta",
+                "React": "Interfaces web reativas e componentização orientada a estado",
+                "Spring Boot": "APIs REST seguras com pipelines DevSecOps e observabilidade",
+                "Docker": "Ambientes reproduzíveis e esteiras automatizadas de build e deploy"
+            }
         }
     },
     "About": {
         "title": "Sobre Mim",
+        "stackTitle": "Stack & Ferramentas",
         "p1": "Sou estudante de engenharia de computação e estagiário de desenvolvimento de software focado em construir apps móveis limpos e escaláveis usando Flutter. Gosto de transformar ideias em produtos reais e melhorar constantemente minhas habilidades.",
         "p2": "Atualmente, estou me aprofundando em Gerenciamento de Estado e padrões de UI para entregar experiências de usuário de alta qualidade."
+    },
+    "Tooltip": {
+        "skills": {
+            "Dart": "Linguagem base para apps Flutter com tipagem segura e streams reativas.",
+            "Solidity": "Desenvolvimento e testes de smart contracts EVM com OpenZeppelin.",
+            "TypeScript": "Tipagem estrita para aplicações web, React e ferramentas CLI.",
+            "Java": "Serviços backend robustos em Spring Boot com foco em segurança.",
+            "JavaScript": "Scripts web, automações e integração com ecossistema Node/Bun.",
+            "Flutter": "Construção de interfaces multiplataforma fluidas e bibliotecas reutilizáveis.",
+            "Android": "Integração nativa mobile, permissões e empacotamento para Android.",
+            "React": "Interfaces web interativas e componentes reativos orientados a estado.",
+            "Nodejs": "Runtime JavaScript para APIs, serviços backend e tooling moderno.",
+            "Express JS": "APIs leves em Node.js e serviços de integração.",
+            "Hardhat": "Compilação, testes unitários e deploy de contratos em redes EVM.",
+            "Git": "Controle de versão distribuído e fluxo limpo de pull requests.",
+            "Github": "Hospedagem, revisões de código, Actions e contribuições Open Source.",
+            "Gitlab": "Repositórios corporativos e integração com fluxos de entrega.",
+            "Jenkins": "Automação de testes, builds e deploy contínuo de PoCs em Flutter.",
+            "Docker": "Conteinerização de serviços e ambientes isolados de produção."
+        }
     },
     "Projects": {
         "title": "Projetos Selecionados",
         "code": "Código",
         "live": "Live Demo",
+        "playStore": "Google Play",
+        "landingPage": "Landing Page",
+        "publishedOnPlayStore": "Publicado na Google Play",
+        "cursorView": "Ver",
         "items": [
+            {
+                "title": "Metrônomo",
+                "description": "Aplicativo de metrônomo de alta precisão e baixa latência publicado na Google Play Store, projetado para músicos praticarem sem distrações, anúncios ou pop-ups.",
+                "highlights": [
+                    {
+                        "label": "Arquitetura e Áudio",
+                        "text": "Estruturado em Clean Architecture (camada domain em Dart 100% puro para máxima testabilidade, data com MetronomeEngine desacoplado e ui em MVVM com Provider e ListenableBuilder), usando síntese PCM de baixa latência com flutter_soloud, persistência local com sqflite e flavors dev/prod."
+                    },
+                    {
+                        "label": "CI/CD com Fastlane",
+                        "text": "Pipeline completo no GitHub Actions com Fastlane automatizando a Google Play Store: incremento automático de versionCode consultando as tracks, validação de changelogs multilíngues, geração de screenshots via Flutter Golden Tests, build/upload do AAB e promoção entre internal, beta e production com rollout gradual."
+                    }
+                ]
+            },
             {
                 "title": "Kriptum",
                 "description": "Kriptum é um aplicativo de carteira (Hot Wallet) inspirado no Metamask mobile, ele permite a criação de carteiras, transferência de moeda nativa da rede e verificação de saldo. Foi construído em Flutter e Dart, utilizando a biblioteca web3dart para interagir com a blockchain. O aplicativo é uma versão simplificada do Metamask."
-            },
-            {
-                "title": "Metrônomo",
-                "description": "O Metrônomo foi criado para oferecer uma experiência \"clean\", sem interrupções. Basta abrir, definir o tempo e começar a praticar. Sem compras no aplicativo, sem pop-ups e sem funções complicadas. Apenas o que você precisa para dominar o seu ritmo"
             },
             {
                 "title": "Cybersec Task Manager",
@@ -47,40 +90,6 @@
             {
                 "title": "TermiWallet",
                 "description": "Uma carteira Ethereum não custodial que funciona inteiramente no terminal como uma interface de usuário textual interativa. Oferece contas HD, armazenamento local de uma carteira criptografada, troca de redes EVM, acompanhamento de portfólio, tokens ERC-20 e envio de transações."
-            }
-        ]
-    },
-    "MobileShowcase": {
-        "tag": "Experiência Interativa",
-        "title": "Showcase Mobile Interativo",
-        "subtitle": "Aplicações móveis interativas e protótipos de produção desenvolvidos em Flutter.",
-        "interactHint": "Clique ou toque na tela para interagir com o app",
-        "screenshotHint": "Visualizando captura de tela do app",
-        "reloadApp": "Recarregar app",
-        "openNewTab": "Abrir em Nova Aba",
-        "viewScreenshot": "Ver Captura",
-        "viewLiveDemo": "Abrir Demo ao Vivo",
-        "viewSource": "Código Fonte",
-        "activeDevice": "Dispositivo em foco",
-        "deviceCount": "{current} de {total}",
-        "items": [
-            {
-                "title": "Kriptum Web3 Wallet",
-                "category": "Fintech & Blockchain",
-                "description": "Carteira digital (Hot Wallet) desenvolvida em Flutter e Web3dart. Suporta redes EVM, derivação de chaves e transferências de tokens.",
-                "features": ["Integração com Web3dart EVM", "Derivação de chaves HD Wallet", "Simulação de saldo em tempo real"]
-            },
-            {
-                "title": "Metronome Pro",
-                "category": "Áudio & Produtividade",
-                "description": "Metrônomo minimalista com pulso visual dinâmico de andamento e áudio de alta precisão sem distrações.",
-                "features": ["Sincronização sonora de precisão", "Pulso visual de andamento dinâmico", "Interface limpa e sem anúncios"]
-            },
-            {
-                "title": "Cybersec Task Hub",
-                "category": "DevSecOps & Gestão",
-                "description": "Painel mobile para acompanhamento de esteiras DevSecOps, métricas SAST/DAST e conformidade de segurança.",
-                "features": ["Métricas do SonarQube e ZAP", "Conformidade de pipeline em tempo real", "Armazenamento seguro de tokens JWT"]
             }
         ]
     },
@@ -108,7 +117,12 @@
         ]
     },
     "Skills": {
-        "title": "Habilidades & Tecnologias"
+        "title": "Habilidades & Tecnologias",
+        "categories": {
+            "Languages": "Linguagens",
+            "Frameworks": "Frameworks",
+            "Tools": "Ferramentas"
+        }
     },
     "Experience": {
         "title": "Experiência",
@@ -132,7 +146,7 @@
                 "points": [
                     "Desenvolvi soluções em smart contracts para empresas utilizando bibliotecas profissionais como OpenZeppelin.",
                     "Realizei testes unitários e de integração de smart contracts com frameworks como Hardhat e Truffle para garantir a qualidade do código.",
-                    "Efetuei o deploy de smart contracts em redes de teste (Fantom, Sepolia) and em redes principais como Polygon."
+                    "Efetuei o deploy de smart contracts em redes de teste (Fantom, Sepolia) e em redes principais como Polygon."
                 ]
             }
         ]
@@ -143,30 +157,6 @@
         "emailMe": "Me envie um e-mail"
     },
     "Footer": {
-        "rights": "Todos os direitos reservados.",
-        "builtWith": "Construído com Next.js, Design System {designSystem} e Framer Motion."
-    },
-    "Appearance": {
-        "title": "Aparência do site",
-        "subtitle": "Alterne entre três design systems mantendo exatamente o mesmo layout e conteúdo.",
-        "active": "Ativo",
-        "selectLabel": "Alternar para o design system {name}",
-        "items": {
-            "corporate": {
-                "name": "Corporate",
-                "tag": "Minimalista · Navy",
-                "description": "Blocos de alto contraste em azul marinho escuro, superfícies brancas limpas e tipografia sóbria."
-            },
-            "developer": {
-                "name": "Developer",
-                "tag": "Terminal · Dark IDE",
-                "description": "Interface escura inspirada em IDEs, tipografia monoespaçada, prompts de terminal e badges técnicos."
-            },
-            "cartoon": {
-                "name": "Cartoon",
-                "tag": "Cartoon Blueprint",
-                "description": "Estilo adesivo com contornos pretos grossos, azul-prancheta chapado e sombras duras oblíquas."
-            }
-        }
+        "rights": "Todos os direitos reservados."
     }
 }

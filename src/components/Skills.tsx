@@ -1,87 +1,91 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
-import { Code2, Layers, Wrench } from "lucide-react";
 import { useTranslations } from "next-intl";
 import SimpleIcon from "./SimpleIcon";
-import { getTechIcon, getTechColor } from "@/utils/techIcons";
-import { useDesignSystem } from "@/design-systems/DesignSystemProvider";
+import { getTechIcon } from "@/utils/techIcons";
+import ReverseParallax from "./motion/ReverseParallax";
+import { useDestinyTooltip } from "./motion/DestinyTooltip";
 
-const SKILLS = {
-    Languages: ["Dart", "Solidity", "TypeScript", "Java", "JavaScript"],
-    Frameworks: ["Flutter", "React", "Express JS", "Hardhat"],
-    Tools: ["Git", "Github", "Gitlab", "Jenkins", "Docker"],
-};
-
-const CATEGORY_ICONS: Record<string, React.ReactNode> = {
-    Languages: <Code2 size={20} className="stroke-[2.5]" />,
-    Frameworks: <Layers size={20} className="stroke-[2.5]" />,
-    Tools: <Wrench size={20} className="stroke-[2.5]" />,
-};
+const STACK_CATEGORIES = [
+    {
+        key: "Languages",
+        items: ["Dart", "Solidity", "TypeScript", "Java", "JavaScript"],
+    },
+    {
+        key: "Frameworks",
+        items: ["Flutter", "React", "Express JS", "Hardhat"],
+    },
+    {
+        key: "Tools",
+        items: ["Git", "Github", "Gitlab", "Jenkins", "Docker"],
+    },
+] as const;
 
 const Skills = () => {
-    const t = useTranslations("Skills");
-    const { activeSystem } = useDesignSystem();
-    const { Card, SectionTitle, Chip } = activeSystem.components;
+    const tAbout = useTranslations("About");
+    const tSkills = useTranslations("Skills");
+    const tTooltip = useTranslations("Tooltip");
+    const { showTooltip, hideTooltip } = useDestinyTooltip();
 
     return (
-        <section id="skills" className="py-20 sm:py-24 px-4 max-w-5xl mx-auto w-full">
-            <SectionTitle>{t("title")}</SectionTitle>
+        <section
+            id="skills"
+            className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full"
+        >
+            <ReverseParallax depth={0.5} rangeX={10} rangeY={7}>
+                <h2 className="type-h2 mb-10 sm:mb-12">
+                    {tAbout("stackTitle")}
+                </h2>
+            </ReverseParallax>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-                {Object.entries(SKILLS).map(([category, skills], index) => {
-                    const tiltDeg = index === 0 ? -0.9 : index === 1 ? 0.6 : -0.5;
-
-                    return (
-                        <motion.div
-                            key={category}
-                            initial={{ opacity: 0, y: 16 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{
-                                delay: index * 0.08,
-                                type: "spring",
-                                stiffness: 220,
-                                damping: 20,
-                            }}
-                            className="h-full"
-                        >
-                            <Card
-                                variant={index === 1 ? "accent" : "surface"}
-                                tiltDeg={tiltDeg}
-                                icon={CATEGORY_ICONS[category]}
-                                title={category}
-                                className="h-full p-6"
-                            >
-                                <div className="flex flex-wrap gap-2.5 pt-1">
-                                    {skills.map((skill) => {
-                                        const icon = getTechIcon(skill);
-                                        const brandColor = getTechColor(skill);
-                                        return (
-                                            <Chip
-                                                key={skill}
-                                                icon={
-                                                    icon ? (
-                                                        <SimpleIcon
-                                                            icon={icon}
-                                                            size={14}
-                                                        />
-                                                    ) : undefined
-                                                }
-                                                dot={!icon}
-                                                dotColor={brandColor || undefined}
-                                            >
-                                                {skill}
-                                            </Chip>
-                                        );
-                                    })}
-                                </div>
-                            </Card>
-                        </motion.div>
-                    );
-                })}
-            </div>
+            <ReverseParallax depth={0.8} rangeX={10} rangeY={7}>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+                    {STACK_CATEGORIES.map(({ key, items }) => (
+                        <div key={key} className="space-y-3">
+                            <h3 className="type-sm font-semibold text-[var(--ink-muted)] border-b border-[var(--line)] pb-2.5">
+                                {tSkills(`categories.${key}`)}
+                            </h3>
+                            <ul className="space-y-1.5">
+                                {items.map((name) => {
+                                    const icon = getTechIcon(name);
+                                    return (
+                                        <li
+                                            key={name}
+                                            onMouseEnter={() =>
+                                                showTooltip({
+                                                    title: name,
+                                                    description: tTooltip(
+                                                        `skills.${name}` as Parameters<
+                                                            typeof tTooltip
+                                                        >[0]
+                                                    ),
+                                                })
+                                            }
+                                            onMouseLeave={hideTooltip}
+                                            className="group/item flex items-center gap-3 px-2.5 py-2 -mx-2.5 rounded-xl text-[var(--ink)] transition-[background-color,color] duration-150 hover:bg-white/75 hover:text-[var(--accent)]"
+                                        >
+                                            <span className="w-7 h-7 rounded-lg bg-white/80 border border-[var(--line)] flex items-center justify-center text-[var(--ink-muted)] group-hover/item:border-[var(--accent)]/35 group-hover/item:text-[var(--accent)] transition-colors duration-150 shrink-0">
+                                                {icon ? (
+                                                    <SimpleIcon
+                                                        icon={icon}
+                                                        size={14}
+                                                    />
+                                                ) : (
+                                                    <span className="w-1.5 h-1.5 rounded-full bg-current" />
+                                                )}
+                                            </span>
+                                            <span className="type-body text-sm sm:text-base font-medium">
+                                                {name}
+                                            </span>
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+                        </div>
+                    ))}
+                </div>
+            </ReverseParallax>
         </section>
     );
 };
