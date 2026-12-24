@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import "../globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { DestinyTooltipProvider } from "@/components/motion/DestinyTooltip";
-import { PointerParallaxProvider } from "@/components/motion/ReverseParallax";
+import { M3eThemeProvider } from "@/components/M3eThemeProvider";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -74,13 +73,11 @@ export default async function LocaleLayout({
 
     return (
         <NextIntlClientProvider locale={locale} messages={messages}>
-            <PointerParallaxProvider>
-                <DestinyTooltipProvider>
-                    <Navbar />
-                    {children}
-                    <Footer />
-                </DestinyTooltipProvider>
-            </PointerParallaxProvider>
+            <M3eThemeProvider>
+                <Navbar />
+                {children}
+                <Footer />
+            </M3eThemeProvider>
         </NextIntlClientProvider>
     );
 }

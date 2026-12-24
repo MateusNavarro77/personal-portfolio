@@ -1,12 +1,12 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 import { ArrowUpRight, GitMerge } from "lucide-react";
 import { useTranslations } from "next-intl";
-import SpotlightSurface from "./motion/SpotlightSurface";
-import ReverseParallax from "./motion/ReverseParallax";
-import { useDestinyTooltip } from "./motion/DestinyTooltip";
+import { M3eCard } from "@m3e/react/card";
+import { M3eButton } from "@m3e/react/button";
+import { M3eShape } from "@m3e/react/shape";
+import TechTag from "./TechTag";
 
 interface OpenSourceItem {
     repository: string;
@@ -17,111 +17,159 @@ interface OpenSourceItem {
     technologies: string[];
 }
 
+interface RepoBrand {
+    logo: string;
+    alt: string;
+    shape: "soft-burst" | "7-sided-cookie";
+}
+
+const REPO_BRANDS: Record<string, RepoBrand> = {
+    "immich-app/immich": {
+        logo: "https://avatars.githubusercontent.com/u/109746326?v=4",
+        alt: "Immich",
+        shape: "soft-burst",
+    },
+    "felangel/bloc": {
+        logo: "https://raw.githubusercontent.com/felangel/bloc/master/docs/src/assets/bloc.svg",
+        alt: "BLoC",
+        shape: "7-sided-cookie",
+    },
+};
+
 const OpenSource = () => {
     const t = useTranslations("OpenSource");
-    const { showTooltip, hideTooltip } = useDestinyTooltip();
     const rawItems = (t.raw("items") as OpenSourceItem[]) || [];
 
     return (
         <section
             id="opensource"
-            className="w-full py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-[var(--line)] bg-white/40 backdrop-blur-sm"
+            className="w-full py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto"
         >
-            <div className="max-w-5xl mx-auto w-full">
-                <ReverseParallax depth={0.5} rangeX={10} rangeY={7}>
-                    <h2 className="type-h2 mb-12 sm:mb-14">{t("title")}</h2>
-                </ReverseParallax>
+            <h2 className="type-h2 mb-10 sm:mb-12">{t("title")}</h2>
 
-                <div className="space-y-6">
-                    {rawItems.map((item, index) => (
-                        <ReverseParallax
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+                {rawItems.map((item, idx) => {
+                    const brand = REPO_BRANDS[item.repository] || {
+                        logo: "",
+                        alt: item.repository,
+                        shape: idx % 2 === 0 ? "soft-burst" : "7-sided-cookie",
+                    };
+
+                    return (
+                        <M3eCard
                             key={item.prUrl}
-                            depth={0.85}
-                            rangeX={10}
-                            rangeY={7}
+                            variant="filled"
+                            className="w-full h-full"
+                            style={
+                                {
+                                    "--m3e-card-shape": "32px",
+                                    "--m3e-card-padding": "24px",
+                                } as React.CSSProperties
+                            }
                         >
-                            <motion.div
-                                initial={{ opacity: 0.95, y: 10 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true, amount: "some" }}
-                                transition={{
-                                    duration: 0.35,
-                                    delay: index * 0.06,
-                                    ease: [0.22, 1, 0.36, 1],
-                                }}
-                                onMouseEnter={() =>
-                                    showTooltip({
-                                        title: item.repository,
-                                        meta: `PR #${item.prNumber}`,
-                                        description: item.title,
-                                    })
-                                }
-                                onMouseLeave={hideTooltip}
+                            <div
+                                slot="content"
+                                className="h-full flex flex-col justify-between gap-6"
                             >
-                                <SpotlightSurface
-                                    variant="light"
-                                    className="rounded-[24px] glass-panel p-6 sm:p-8"
-                                >
-                                    <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-3">
-                                        <div className="space-y-1.5">
-                                            <div className="flex items-center gap-3 flex-wrap">
-                                                <a
-                                                    href={`https://github.com/${item.repository}`}
-                                                    target="_blank"
-                                                    rel="noreferrer"
-                                                    className="type-sm font-medium text-[var(--ink-muted)] hover:text-[var(--accent)] transition-colors duration-150"
-                                                >
-                                                    {item.repository}
-                                                </a>
-                                                <span className="type-sm text-[var(--ink-muted)]">
-                                                    #{item.prNumber}
-                                                </span>
-                                                <span className="inline-flex items-center gap-1 type-sm font-medium text-emerald-700">
-                                                    <GitMerge
-                                                        size={14}
-                                                        className="stroke-[2.2]"
-                                                    />
-                                                    <span>{t("merged")}</span>
-                                                </span>
-                                            </div>
-
-                                            <h3 className="font-display text-lg sm:text-xl font-bold tracking-tight text-[var(--ink)]">
-                                                {item.title}
-                                            </h3>
+                                <div className="space-y-5">
+                                    {/* Top Bento Emblem Row: Brand Logo in M3E Shape + #PR Stamp */}
+                                    <div className="flex items-center justify-between gap-4">
+                                        <div
+                                            className="relative shrink-0 w-[68px] h-[68px] flex items-center justify-center"
+                                            style={
+                                                {
+                                                    "--m3e-shape-size": "68px",
+                                                    "--m3e-shape-container-color":
+                                                        "#ffffff",
+                                                } as React.CSSProperties
+                                            }
+                                        >
+                                            <M3eShape
+                                                name={brand.shape}
+                                                aria-hidden="true"
+                                                className="absolute inset-0"
+                                            />
+                                            {brand.logo && (
+                                                <img
+                                                    src={brand.logo}
+                                                    alt={brand.alt}
+                                                    className="relative z-10 w-10 h-10 object-contain rounded-lg"
+                                                />
+                                            )}
                                         </div>
 
+                                        <div className="text-right">
+                                            <p className="font-display text-2xl sm:text-[1.75rem] leading-none text-[var(--md-sys-color-on-surface)] tabular-nums">
+                                                #{item.prNumber}
+                                            </p>
+                                            <p className="inline-flex items-center gap-1 type-sm text-[var(--md-sys-color-on-surface-variant)] mt-1">
+                                                <GitMerge
+                                                    size={14}
+                                                    className="stroke-[2.2]"
+                                                />
+                                                <span>{t("merged")}</span>
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    {/* Repository & PR Copy */}
+                                    <div className="space-y-2">
                                         <a
+                                            href={`https://github.com/${item.repository}`}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            className="type-sm text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-on-surface)] underline-offset-4 hover:underline transition-colors duration-150 inline-block"
+                                        >
+                                            {item.repository}
+                                        </a>
+
+                                        <h3 className="type-body font-bold text-[var(--md-sys-color-on-surface)]">
+                                            {item.title}
+                                        </h3>
+
+                                        <p className="type-body text-[var(--md-sys-color-on-surface-variant)]">
+                                            {item.description}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                {/* Bottom Row: Colorful Tech Tags + Tactile PR CTA */}
+                                <div className="pt-4 border-t border-[var(--md-sys-color-outline-variant)] flex flex-col gap-4">
+                                    <div className="flex flex-wrap gap-2">
+                                        {item.technologies.map((tech, tIdx) => (
+                                            <TechTag
+                                                key={tech}
+                                                name={tech}
+                                                shape={
+                                                    tIdx % 2 === 0
+                                                        ? "gem"
+                                                        : "4-sided-cookie"
+                                                }
+                                            />
+                                        ))}
+                                    </div>
+
+                                    <div>
+                                        <M3eButton
+                                            variant="filled"
+                                            size="small"
                                             href={item.prUrl}
                                             target="_blank"
                                             rel="noreferrer"
-                                            data-cursor="link"
-                                            data-cursor-label="PR"
-                                            className="destiny-charge-btn group/link inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/80 border border-[var(--line)] type-sm font-semibold text-[var(--ink)] hover:text-[var(--accent)] hover:border-[var(--accent)]/40 transition-colors duration-150 shrink-0"
                                         >
                                             <span>{t("viewPr")}</span>
                                             <ArrowUpRight
+                                                slot="trailing-icon"
                                                 size={15}
-                                                className="stroke-[2.2] group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform duration-150"
+                                                className="stroke-[2.2]"
                                             />
-                                            <span
-                                                aria-hidden="true"
-                                                className="destiny-charge-bar bg-[var(--accent)]"
-                                            />
-                                        </a>
+                                        </M3eButton>
                                     </div>
-
-                                    <p className="type-body text-[var(--ink-muted)] mb-4">
-                                        {item.description}
-                                    </p>
-
-                                    <p className="type-sm text-[var(--ink-muted)]">
-                                        {item.technologies.join(" · ")}
-                                    </p>
-                                </SpotlightSurface>
-                            </motion.div>
-                        </ReverseParallax>
-                    ))}
-                </div>
+                                </div>
+                            </div>
+                        </M3eCard>
+                    );
+                })}
             </div>
         </section>
     );

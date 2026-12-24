@@ -26,6 +26,13 @@ import {
     siGrafana,
     siJunit5,
     siMaterialdesign,
+    siImmich,
+    siFigma,
+    siDocusaurus,
+    siPolygon,
+    siBun,
+    siGithubactions,
+    siFastlane,
 } from "simple-icons";
 
 export const TECH_ICONS: Record<string, SimpleIconType> = {
@@ -49,6 +56,7 @@ export const TECH_ICONS: Record<string, SimpleIconType> = {
     ethereum: siEthereum,
     git: siGit,
     github: siGithub,
+    "github actions": siGithubactions,
     gitlab: siGitlab,
     jenkins: siJenkins,
     docker: siDocker,
@@ -66,44 +74,95 @@ export const TECH_ICONS: Record<string, SimpleIconType> = {
     junit5: siJunit5,
     material: siMaterialdesign,
     "material design": siMaterialdesign,
+    immich: siImmich,
+    figma: siFigma,
+    docusaurus: siDocusaurus,
+    polygon: siPolygon,
+    bun: siBun,
+    fastlane: siFastlane,
+    bloc: siDart,
+    provider: siFlutter,
+    soloud: siFlutter,
+    "clean architecture": siDart,
+    viem: siEthereum,
+    opentui: siBun,
+    mobile: siAndroid,
+    ui: siMaterialdesign,
+    documentação: siDocusaurus,
+    documentation: siDocusaurus,
 };
 
-/* High-contrast colors tuned for light Cartoon Blueprint surfaces (#d1e4ff / #aec9ec) */
-export const TECH_COLORS: Record<string, string> = {
+const LIGHT_MODE_COLORS: Record<string, string> = {
     flutter: "#02569B",
-    dart: "#01579B",
-    javascript: "#9A6B00",
-    typescript: "#1B4F91",
-    java: "#B04A00",
-    react: "#00698F",
-    "spring boot": "#3D7317",
-    springboot: "#3D7317",
-    spring: "#3D7317",
-    postgresql: "#26449C",
-    postgres: "#26449C",
-    docker: "#0D63A5",
-    git: "#B33318",
-    github: "#0B0E13",
-    gitlab: "#B34210",
-    jenkins: "#9E2A1E",
-    solidity: "#33469A",
-    ethereum: "#33469A",
-    hardhat: "#7A5B00",
-    sqlite: "#0F5B94",
-    web3: "#B0450C",
-    web3dart: "#B0450C",
-    material: "#3F4B9B",
-    "material design": "#3F4B9B",
-    "express js": "#0B0E13",
-    express: "#0B0E13",
+    dart: "#0175C2",
+    android: "#2BB669",
+    sqlite: "#003B57",
+    web3dart: "#F16822",
+    web3: "#F16822",
+    solidity: "#363636",
+    typescript: "#3178C6",
+    java: "#E76F00",
+    javascript: "#C99A00",
+    react: "#0099C2",
+    "node.js": "#5FA04E",
+    nodejs: "#5FA04E",
+    "node js": "#5FA04E",
+    "express js": "#111111",
+    express: "#111111",
+    hardhat: "#B58900",
+    ethereum: "#3C3C3D",
+    git: "#F03C2E",
+    github: "#181717",
+    "github actions": "#2088FF",
+    gitlab: "#FC6D26",
+    jenkins: "#D24939",
+    docker: "#2496ED",
+    "spring boot": "#6DB33F",
+    springboot: "#6DB33F",
+    spring: "#6DB33F",
+    postgresql: "#4169E1",
+    postgres: "#4169E1",
+    flyway: "#CC0200",
+    owasp: "#111111",
     devsecops: "#00618A",
-    owasp: "#00618A",
-    flyway: "#9C0200",
-    prometheus: "#B03416",
-    grafana: "#AD4400",
-    junit: "#166E41",
-    junit5: "#166E41",
-    bloc: "#006680",
+    prometheus: "#E6522C",
+    grafana: "#F46800",
+    junit: "#25A162",
+    junit5: "#25A162",
+    material: "#5C6BC0",
+    "material design": "#5C6BC0",
+    immich: "#4250AF",
+    figma: "#F24E1E",
+    docusaurus: "#2E9E4B",
+    polygon: "#7B3FE4",
+    bun: "#111111",
+    fastlane: "#00B800",
+    bloc: "#00A3CC",
+    provider: "#02569B",
+    soloud: "#02569B",
+    "clean architecture": "#0175C2",
+    viem: "#3C3C3D",
+    opentui: "#111111",
+    mobile: "#2BB669",
+    ui: "#5C6BC0",
+    documentação: "#2E9E4B",
+    documentation: "#2E9E4B",
+};
+
+const DARK_MODE_OVERRIDES: Record<string, string> = {
+    solidity: "#B8B8B8",
+    "express js": "#EFEFEF",
+    express: "#EFEFEF",
+    ethereum: "#A6B0C3",
+    viem: "#A6B0C3",
+    github: "#F0F0F0",
+    owasp: "#80C4FF",
+    bun: "#FBF0DF",
+    opentui: "#FBF0DF",
+    sqlite: "#58B4E5",
+    javascript: "#F7DF1E",
+    react: "#61DAFB",
+    fastlane: "#00F200",
 };
 
 export function getTechIcon(name: string): SimpleIconType | null {
@@ -111,8 +170,17 @@ export function getTechIcon(name: string): SimpleIconType | null {
     return TECH_ICONS[key] || null;
 }
 
-export function getTechColor(name: string): string | null {
+export function getTechBrandColor(name: string, isDark: boolean): string {
     const key = name.trim().toLowerCase();
-    if (TECH_COLORS[key]) return TECH_COLORS[key];
-    return "#0b0e13";
+    if (isDark && DARK_MODE_OVERRIDES[key]) {
+        return DARK_MODE_OVERRIDES[key];
+    }
+    if (LIGHT_MODE_COLORS[key]) {
+        return LIGHT_MODE_COLORS[key];
+    }
+    const icon = TECH_ICONS[key];
+    if (icon) {
+        return `#${icon.hex}`;
+    }
+    return isDark ? "#EAEAEA" : "#1B1B1B";
 }

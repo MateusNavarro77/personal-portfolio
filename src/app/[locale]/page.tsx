@@ -5,12 +5,10 @@ import OpenSource from "@/components/OpenSource";
 import Projects from "@/components/Projects";
 import AboutMe from "@/components/AboutMe";
 import Contact from "@/components/Contact";
-import ScrollSpine from "@/components/motion/ScrollSpine";
 
 export default function Home() {
     return (
-        <main className="relative w-full overflow-x-clip bg-[var(--bg)] text-[var(--ink)]">
-            <ScrollSpine />
+        <main className="relative w-full overflow-x-clip bg-[var(--md-sys-color-background)] text-[var(--md-sys-color-on-background)]">
             <Hero />
             <Skills />
             <Experience />

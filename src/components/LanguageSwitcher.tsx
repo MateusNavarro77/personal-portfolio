@@ -2,6 +2,10 @@
 
 import React, { useTransition } from "react";
 import { useLocale } from "next-intl";
+import {
+    M3eSegmentedButton,
+    M3eButtonSegment,
+} from "@m3e/react/segmented-button";
 import { useRouter, usePathname } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 
@@ -11,7 +15,6 @@ const locales = [
 ] as const;
 
 interface LanguageSwitcherProps {
-    compact?: boolean;
     className?: string;
 }
 
@@ -24,7 +27,7 @@ export default function LanguageSwitcher({
     const [isPending, startTransition] = useTransition();
 
     const switchLocale = (nextLocale: string) => {
-        if (nextLocale === locale) return;
+        if (!nextLocale || nextLocale === locale) return;
         startTransition(() => {
             router.replace(pathname, { locale: nextLocale, scroll: false });
         });
@@ -32,36 +35,53 @@ export default function LanguageSwitcher({
 
     return (
         <div
-            role="group"
-            aria-label="Language selection"
             className={cn(
-                "inline-flex items-center rounded-full border border-[var(--line)] bg-white/75 backdrop-blur-md p-0.5",
+                "inline-flex items-center",
                 isPending && "opacity-60 pointer-events-none",
                 className
             )}
+            style={
+                {
+                    "--md-sys-density-scale": "-2",
+                    "--m3e-segmented-button-height": "36px",
+                    "--m3e-segmented-button-font-size": "13px",
+                    "--m3e-segmented-button-padding-start": "12px",
+                    "--m3e-segmented-button-padding-end": "12px",
+                    "--m3e-segmented-button-selected-container-color":
+                        "var(--md-sys-color-primary)",
+                    "--m3e-segmented-button-selected-label-text-color":
+                        "var(--md-sys-color-on-primary)",
+                    "--m3e-segmented-button-unselected-label-text-color":
+                        "var(--md-sys-color-on-surface)",
+                } as React.CSSProperties
+            }
         >
-            {locales.map((item) => {
-                const isActive = locale === item.code;
-                return (
-                    <button
+            <M3eSegmentedButton
+                hideSelectionIndicator
+                aria-label="Language selection"
+                disabled={isPending}
+                onChange={(e) => {
+                    const target = e.currentTarget as unknown as {
+                        value?: string | readonly string[] | null;
+                    };
+                    if (typeof target.value === "string") {
+                        switchLocale(target.value);
+                    }
+                }}
+            >
+                {locales.map((item) => (
+                    <M3eButtonSegment
                         key={item.code}
-                        type="button"
-                        onClick={() => switchLocale(item.code)}
-                        disabled={isPending}
-                        aria-pressed={isActive}
-                        aria-label={`Switch to ${item.title}`}
+                        value={item.code}
+                        checked={locale === item.code}
                         title={item.title}
-                        className={cn(
-                            "px-2.5 py-1 rounded-full text-[13px] font-medium transition-[background-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer select-none",
-                            isActive
-                                ? "bg-[var(--ink)] text-white"
-                                : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
-                        )}
+                        aria-label={`Switch to ${item.title}`}
+                        onClick={() => switchLocale(item.code)}
                     >
                         {item.label}
-                    </button>
-                );
-            })}
+                    </M3eButtonSegment>
+                ))}
+            </M3eSegmentedButton>
         </div>
     );
 }
