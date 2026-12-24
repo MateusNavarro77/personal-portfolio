@@ -77,20 +77,14 @@
         "links": "Links",
         "prevProject": "Projeto anterior",
         "nextProject": "Próximo projeto",
+        "loadingDocs": "Carregando documentação de arquitetura do GitHub...",
+        "docsUnavailable": "A documentação de arquitetura ainda não está disponível neste idioma.",
+        "viewDocsOnGithub": "Ver repositório no GitHub",
+        "liveFromGithub": "Sincronizado do GitHub",
         "items": [
             {
                 "title": "Metrônomo",
-                "description": "Aplicativo de metrônomo de alta precisão e baixa latência publicado na Google Play Store, projetado para músicos praticarem sem distrações, anúncios ou pop-ups.",
-                "highlights": [
-                    {
-                        "label": "Arquitetura e Áudio",
-                        "text": "Estruturado em Clean Architecture (camada domain em Dart 100% puro para máxima testabilidade, data com MetronomeEngine desacoplado e ui em MVVM com Provider e ListenableBuilder), usando síntese PCM de baixa latência com flutter_soloud, persistência local com sqflite e flavors dev/prod."
-                    },
-                    {
-                        "label": "CI/CD com Fastlane",
-                        "text": "Pipeline completo no GitHub Actions com Fastlane automatizando a Google Play Store: incremento automático de versionCode consultando as tracks, validação de changelogs multilíngues, geração de screenshots via Flutter Golden Tests, build/upload do AAB e promoção entre internal, beta e production com rollout gradual."
-                    }
-                ]
+                "description": "Aplicativo de metrônomo de alta precisão e baixa latência publicado na Google Play Store, projetado para músicos praticarem sem distrações, anúncios ou pop-ups."
             },
             {
                 "title": "Kriptum",
