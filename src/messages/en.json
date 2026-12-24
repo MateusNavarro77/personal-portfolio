@@ -7,7 +7,11 @@
         "skills": "Skills",
         "experience": "Experience",
         "contact": "Contact",
-        "downloadCv": "Download CV"
+        "downloadCv": "Download CV",
+        "toggleThemeLight": "Switch to light mode",
+        "toggleThemeDark": "Switch to dark mode",
+        "openMenu": "Open menu",
+        "closeMenu": "Close menu"
     },
     "Hero": {
         "status": "Available for internships",
@@ -19,6 +23,9 @@
         "stage": {
             "regionLabel": "Interactive technology stage",
             "defaultDetail": "Hover over a technology to inspect technical focus",
+            "pauseMotion": "Pause 3D animation",
+            "resumeMotion": "Resume 3D animation",
+            "stageCaption": "Interactive 3D tech ecosystem",
             "items": {
                 "Flutter": "Cross-platform native interfaces and clean BLoC architecture",
                 "Dart": "Sound type safety, reactive streams, and shared domain logic",
@@ -64,6 +71,12 @@
         "landingPage": "Landing Page",
         "publishedOnPlayStore": "Published on Google Play",
         "cursorView": "View",
+        "details": "Technical details",
+        "close": "Close",
+        "stack": "Tech stack",
+        "links": "Links",
+        "prevProject": "Previous project",
+        "nextProject": "Next project",
         "items": [
             {
                 "title": "Metronome",
@@ -118,6 +131,7 @@
     },
     "Skills": {
         "title": "Skills & Tech Stack",
+        "all": "All",
         "categories": {
             "Languages": "Languages",
             "Frameworks": "Frameworks",

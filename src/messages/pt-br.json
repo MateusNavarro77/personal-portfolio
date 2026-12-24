@@ -7,7 +7,11 @@
         "skills": "Habilidades",
         "experience": "Experiência",
         "contact": "Contato",
-        "downloadCv": "Baixar CV"
+        "downloadCv": "Baixar CV",
+        "toggleThemeLight": "Ativar modo claro",
+        "toggleThemeDark": "Ativar modo escuro",
+        "openMenu": "Abrir menu",
+        "closeMenu": "Fechar menu"
     },
     "Hero": {
         "status": "Disponível para estágios",
@@ -19,6 +23,9 @@
         "stage": {
             "regionLabel": "Palco interativo de tecnologias",
             "defaultDetail": "Passe o cursor sobre uma tecnologia para explorar o foco técnico",
+            "pauseMotion": "Pausar animação 3D",
+            "resumeMotion": "Retomar animação 3D",
+            "stageCaption": "Ecossistema técnico em 3D",
             "items": {
                 "Flutter": "Interfaces nativas multiplataforma e arquitetura limpa com BLoC",
                 "Dart": "Tipagem segura, programação reativa e código compartilhado",
@@ -64,6 +71,12 @@
         "landingPage": "Landing Page",
         "publishedOnPlayStore": "Publicado na Google Play",
         "cursorView": "Ver",
+        "details": "Detalhes técnicos",
+        "close": "Fechar",
+        "stack": "Tecnologias",
+        "links": "Links",
+        "prevProject": "Projeto anterior",
+        "nextProject": "Próximo projeto",
         "items": [
             {
                 "title": "Metrônomo",
@@ -118,6 +131,7 @@
     },
     "Skills": {
         "title": "Habilidades & Tecnologias",
+        "all": "Todos",
         "categories": {
             "Languages": "Linguagens",
             "Frameworks": "Frameworks",
