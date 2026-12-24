@@ -9,7 +9,7 @@ import {
     Layers,
     Smartphone,
 } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { M3eCarousel, M3eCarouselItem } from "@m3e/react/carousel";
 import type { M3eCarouselElement } from "@m3e/web/carousel";
 import { M3eButton } from "@m3e/react/button";
@@ -17,14 +17,26 @@ import { M3eIconButton } from "@m3e/react/icon-button";
 import { M3eDialog, M3eDialogAction } from "@m3e/react/dialog";
 import { M3eDivider } from "@m3e/react/divider";
 import TechTag from "./TechTag";
+import ProjectArchitectureDoc from "./ProjectArchitectureDoc";
 import { githubRootUrl } from "@/constants";
 
-interface ProjectHighlight {
-    label: string;
-    text: string;
+interface ProjectArchitectureDocs {
+    branch: string;
+    paths: Record<string, string>;
 }
 
-const PROJECTS_METADATA = [
+interface ProjectMetadata {
+    featured: boolean;
+    tech: string[];
+    github: string;
+    preview: string;
+    playStore?: string;
+    landingPage?: string;
+    packageId?: string;
+    architectureDocs?: ProjectArchitectureDocs;
+}
+
+const PROJECTS_METADATA: ProjectMetadata[] = [
     {
         featured: true,
         tech: [
@@ -43,6 +55,13 @@ const PROJECTS_METADATA = [
             "https://play.google.com/store/apps/details?id=com.mateusnavarro77.metronome",
         landingPage: "https://mateusnavarro77.github.io/metronome/",
         packageId: "com.mateusnavarro77.metronome",
+        architectureDocs: {
+            branch: "main",
+            paths: {
+                en: "docs/ARCHITECTURE-EN.md",
+                "pt-br": "docs/ARCHITECTURE-PT.md",
+            },
+        },
     },
     {
         featured: false,
@@ -68,6 +87,7 @@ const PROJECTS_METADATA = [
 
 const Projects = () => {
     const t = useTranslations("Projects");
+    const locale = useLocale();
     const carouselRef = useRef<M3eCarouselElement | null>(null);
     const [activeIndex, setActiveIndex] = useState(0);
     const [dialogIndex, setDialogIndex] = useState<number | null>(null);
@@ -82,12 +102,7 @@ const Projects = () => {
         dialogIndex !== null ? t(`items.${dialogIndex}.title`) : "";
     const dialogDescription =
         dialogIndex !== null ? t(`items.${dialogIndex}.description`) : "";
-    const dialogHighlights =
-        dialogIndex !== null && dialogMeta?.featured
-            ? ((t.raw(
-                  `items.${dialogIndex}.highlights`
-              ) as ProjectHighlight[]) || [])
-            : [];
+    const dialogDocPath = dialogMeta?.architectureDocs?.paths[locale] ?? null;
 
     const handlePrev = () => {
         carouselRef.current?.movePrevious();
@@ -274,7 +289,10 @@ const Projects = () => {
                     onCancel={() => setDialogIndex(null)}
                     style={
                         {
-                            "--m3e-dialog-max-width": "680px",
+                            "--m3e-dialog-max-width":
+                                dialogMeta.architectureDocs
+                                    ? "min(960px, 92vw)"
+                                    : "680px",
                             "--m3e-dialog-shape": "28px",
                         } as React.CSSProperties
                     }
@@ -296,22 +314,14 @@ const Projects = () => {
                             {dialogDescription}
                         </p>
 
-                        {dialogHighlights.length > 0 && (
+                        {dialogMeta.architectureDocs && dialogDocPath && (
                             <div className="space-y-4">
                                 <M3eDivider />
-                                {dialogHighlights.map((item) => (
-                                    <div
-                                        key={item.label}
-                                        className="space-y-1.5"
-                                    >
-                                        <h4 className="type-body font-bold text-[var(--md-sys-color-on-surface)]">
-                                            {item.label}
-                                        </h4>
-                                        <p className="type-body text-[var(--md-sys-color-on-surface-variant)]">
-                                            {item.text}
-                                        </p>
-                                    </div>
-                                ))}
+                                <ProjectArchitectureDoc
+                                    repoUrl={dialogMeta.github}
+                                    branch={dialogMeta.architectureDocs.branch}
+                                    docPath={dialogDocPath}
+                                />
                             </div>
                         )}
 

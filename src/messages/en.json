@@ -77,20 +77,14 @@
         "links": "Links",
         "prevProject": "Previous project",
         "nextProject": "Next project",
+        "loadingDocs": "Loading architecture documentation from GitHub...",
+        "docsUnavailable": "Architecture documentation isn't available in this language yet.",
+        "viewDocsOnGithub": "View repository on GitHub",
+        "liveFromGithub": "Synced from GitHub",
         "items": [
             {
                 "title": "Metronome",
-                "description": "High-precision, low-latency metronome app published on the Google Play Store, crafted for musicians to practice without distractions, ads, or pop-ups.",
-                "highlights": [
-                    {
-                        "label": "Architecture & Audio",
-                        "text": "Built with layered Clean Architecture (100% pure Dart domain layer for testability, decoupled MetronomeEngine in data, and MVVM UI using Provider and ListenableBuilder), powered by flutter_soloud low-latency PCM audio synthesis, sqflite local storage, and dev/prod build flavors."
-                    },
-                    {
-                        "label": "CI/CD with Fastlane",
-                        "text": "Automated Google Play Store pipeline via Fastlane and GitHub Actions: automatic versionCode resolution across tracks, multilingual changelog validation, Play Store screenshot generation via Flutter Golden Tests, release AAB build/upload, and zero-rebuild promotion across internal, beta, and staged production rollouts."
-                    }
-                ]
+                "description": "High-precision, low-latency metronome app published on the Google Play Store, crafted for musicians to practice without distractions, ads, or pop-ups."
             },
             {
                 "title": "Kriptum",
